@@ -8,6 +8,7 @@
  */
 import { env as cfEnv } from "cloudflare:workers";
 import { getEvents } from "@/lib/db";
+import { joinFlight, type Flight } from "@/lib/edgecache";
 
 import { readSnapshot, type PendingKv } from "@/lib/pending-snapshot";
 
@@ -24,11 +25,22 @@ export function pendingKv(): PendingKv | null {
   }
 }
 
+const flights = new Map<string, Flight>();
 let mem: { at: number; publishedAt: number; map: Map<string, Pending> } | null = null;
 
 /** Problem id -> the pending pull request (cached 30 seconds per isolate). */
 export async function getPending(): Promise<Map<string, Pending>> {
   if (mem && Date.now() - mem.at < 30_000) return mem.map;
+  const running = joinFlight(flights, PENDING_KEY, getPending);
+  if (running) return running;
+  const p = refreshPending().finally(() => {
+    if (flights.get(PENDING_KEY)?.p === p) flights.delete(PENDING_KEY);
+  });
+  flights.set(PENDING_KEY, { p, at: Date.now() });
+  return p;
+}
+
+async function refreshPending(): Promise<Map<string, Pending>> {
   const map = new Map<string, Pending>();
   let publishedAt = 0;
   try {
