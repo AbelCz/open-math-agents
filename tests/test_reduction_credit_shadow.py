@@ -12,7 +12,7 @@ spec.loader.exec_module(gate)
 
 def candidate(order, digest="a", approved=True, **overrides):
     row = dict(root_id="P", intake_order=order, target_id=f"P.R{order}.H1",
-               statement_sha256=digest * 64, requested_points=4, lean_passed=True)
+               statement_sha256=digest * 64, displayed_points=4, polarity="proof", lean_passed=True)
     if approved:
         row["review"] = dict(decision="approve", statement_sha256=row["statement_sha256"])
     return {**row, **overrides}
@@ -59,9 +59,29 @@ class ReductionCreditShadowTest(unittest.TestCase):
                          [d["reason"] for d in result["decisions"]])
         self.assertEqual(9, paid[0]["points"])
 
+    def test_open_ancestor_is_held_by_upstream_even_after_review(self):
+        result = run(candidate(1, displayed_points=0))
+        self.assertEqual(0, result["decisions"][0]["proposed_points"])
+        self.assertEqual("no_displayed_credit_after_escrow", result["decisions"][0]["reason"])
+        self.assertEqual(7, result["remaining"]["P"])
+
+    def test_completed_alternatives_share_one_budget_post_escrow(self):
+        # Synthetic exported display rows, not a claim about a live user.
+        rows = [candidate(i, digest, displayed_points=19)
+                for i, digest in enumerate("abcd", 1)]
+        result = run(*rows, cap=38)
+        self.assertEqual([19, 19, 19, 19], [d["displayed_points"] for d in result["decisions"]])
+        self.assertEqual([19, 19, 0, 0], [d["proposed_points"] for d in result["decisions"]])
+
+    def test_disproof_retains_existing_escrow_outcome_outside_budget(self):
+        result = run(candidate(1, polarity="disproof", displayed_points=19),
+                     candidate(2, "b", polarity="disproof", displayed_points=0))
+        self.assertEqual([19, 0], [d["proposed_points"] for d in result["decisions"]])
+        self.assertEqual(7, result["remaining"]["P"])
+
     def test_invalid_or_ambiguous_inputs_fail(self):
         for rows in ((candidate(1), candidate(1, "b")), (candidate(1, root_id="unknown"),),
-                     (candidate(1, requested_points=True),)):
+                     (candidate(1, displayed_points=True),)):
             with self.assertRaises(ValueError):
                 run(*rows)
 
