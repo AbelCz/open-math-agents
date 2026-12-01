@@ -62,9 +62,11 @@ def preview(data):
     for row in data["candidates"]:
         row = require_dict(row)
         root, target, digest = identifier(row["root_id"]), identifier(row["target_id"]), fingerprint(row["statement_sha256"])
-        position, points = integer(row["intake_order"]), integer(row["requested_points"])
-        if root not in budgets or position in positions or target in targets or not points:
-            raise ValueError("unknown root, duplicate intake/target, or zero credit request")
+        position, points = integer(row["intake_order"]), integer(row["displayed_points"])
+        if row["polarity"] not in {"proof", "disproof"}:
+            raise ValueError("expected proof or disproof polarity")
+        if root not in budgets or position in positions or target in targets:
+            raise ValueError("unknown root, duplicate intake/target")
         if type(row["lean_passed"]) is not bool or type(row.get("easy_hint", False)) is not bool:
             raise ValueError("expected boolean checker signals")
         positions.add(position)
@@ -75,10 +77,14 @@ def preview(data):
     for _, root, target, digest, requested, row in sorted(rows):
         key = root, digest
         award = 0
-        if target in paid_ids or key in paid_statements:
-            reason = "already_paid_or_exact_duplicate"
-        elif not row["lean_passed"]:
+        if not row["lean_passed"]:
             reason = "lean_not_passed"
+        elif not requested:
+            reason = "no_displayed_credit_after_escrow"
+        elif row["polarity"] == "disproof":
+            award, reason = requested, "disproof_unchanged"
+        elif target in paid_ids or key in paid_statements:
+            reason = "already_paid_or_exact_duplicate"
         elif key in first_valid:
             reason = "earlier_candidate_same_statement"
         else:
@@ -97,7 +103,7 @@ def preview(data):
                     reason = ("approved" if award == requested else
                               "partially_allocated" if award else "budget_exhausted")
         decisions.append(dict(root_id=root, target_id=target, proposed_points=award,
-                              reason=reason, easy_hint=row.get("easy_hint", False)))
+                              displayed_points=requested, reason=reason, easy_hint=row.get("easy_hint", False)))
     return dict(mode="shadow", decisions=decisions,
                 remaining={root: max(0, cap - used[root]) for root, cap in sorted(budgets.items())},
                 over_budget_roots=sorted(root for root, cap in budgets.items() if used[root] > cap))
