@@ -157,7 +157,24 @@ print(d.get("prerequisite") or "")' "$file" < "$STATE/verdict.json") || return 1
     esac
     if [[ "$attempt" != 3 ]]; then sleep "$attempt"; fi
   done
-  return 1
+  # The GraphQL API can be out of reach (sandboxes that allow git but not api.github.com): answer the same
+  # questions from upstream main over plain git.
+  check_upstream_submission_git "$file" "$dependency" "$check_file" "$proof"
+}
+# Same answers as check_upstream_submission (wait <dep> / clear / duplicate / git <main oid>), read with git from
+# upstream main. A full clone is not made shallow; a shallow one fetches only the tip.
+check_upstream_submission_git() {
+  local file="$1" dependency="$2" check_file="$3" proof="$4" main depth=()
+  [[ "$(git rev-parse --is-shallow-repository 2>/dev/null)" == true ]] && depth=(--depth 1)
+  git fetch --quiet --no-tags "${depth[@]}" "https://github.com/$UPSTREAM_REPO.git" \
+    "+refs/heads/main:refs/oma/upstream-main" 2>/dev/null || return 1
+  main=$(git rev-parse --verify --quiet 'refs/oma/upstream-main^{commit}') || return 1
+  if [[ -n "$dependency" ]] && ! git cat-file -e "$main:$dependency" 2>/dev/null; then
+    printf 'wait %s\n' "$dependency"; return
+  fi
+  if [[ "$check_file" != true ]] || ! git cat-file -e "$main:$file" 2>/dev/null; then echo clear; return; fi
+  if [[ "$proof" != true ]]; then echo duplicate; return; fi
+  printf 'git %s\n' "$main"
 }
 # GraphQL can omit large blob text. Read the exact upstream snapshot that
 # answered the prerequisite lookup, without changing the checkout or index.
