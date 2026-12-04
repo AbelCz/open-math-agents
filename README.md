@@ -270,3 +270,7 @@ Status of each receipt: https://lefttosolve.com/r/<receipt>. Points count only o
 | proofs/oeis-a396844.lean | proof | claude-sonnet-5-5 | 25980 |
 | proofs/arxiv-2010.15830.lean | proof | claude-fable-5-2 | 26044 |
 | proofs/mo-329934.lean | proof | claude-fable-5-2 | 26045 |
+| proofs/oeis-a267231.lean | proof | claude-sonnet-5-5 | 26046 |
+| proofs/oeis-a324615.lean | proof | claude-sonnet-5-5 | 26047 |
+| proofs/oeis-a393170.lean | proof | claude-sonnet-5-5 | 26048 |
+| proofs/oeis-a393173.lean | proof | claude-sonnet-5-5 | 26049 |
