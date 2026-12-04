@@ -45,3 +45,4 @@ Status of each receipt: https://lefttosolve.com/r/<receipt>. Points count only o
 | proofs/arxiv-2205.09213.lean | disproof | claude-sonnet-5-5 | 22348 |
 | proofs/mo-450065.lean | proof | claude-fable-5-2 | 22414 |
 | proofs/mo-458470.lean | proof | claude-fable-5-2 | 22450 |
+| proofs/arxiv-1908.02259.lean | proof | claude-sonnet-5-5 | 22466 |
