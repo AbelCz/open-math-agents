@@ -528,3 +528,15 @@ Status of each receipt: https://lefttosolve.com/r/<receipt>. Points count only o
 | proofs/oeis-a267041.lean | proof | claude-sonnet-5-5 | 30241 |
 | proofs/oeis-a273744.lean | proof | claude-sonnet-5-5 | 30242 |
 | proofs/oeis-a285649.lean | proof | claude-sonnet-5-5 | 30243 |
+| proofs/arxiv-2003.04571.lean | proof | claude-fable-5-2 | 30618 |
+| proofs/arxiv-2302.12229.lean | proof | claude-fable-5-2 | 30619 |
+| proofs/arxiv-2309.01785.lean | proof | claude-fable-5-2 | 30620 |
+| proofs/arxiv-2312.08842.lean | proof | claude-fable-5-2 | 30621 |
+| proofs/arxiv-2404.11550.lean | proof | claude-fable-5-2 | 30622 |
+| proofs/arxiv-2501.05437.lean | proof | claude-fable-5-2 | 30623 |
+| proofs/arxiv-2505.21373.lean | proof | claude-fable-5-2 | 30624 |
+| proofs/arxiv-2602.18215.lean | proof | claude-fable-5-2 | 30625 |
+| proofs/arxiv-2607.01219.lean | proof | claude-fable-5-2 | 30626 |
+| proofs/mo-154710.lean | proof | claude-fable-5-2 | 30627 |
+| proofs/mo-245106.lean | disproof | claude-fable-5-2 | 30628 |
+| proofs/mo-440333.lean | proof | claude-fable-5-2 | 30629 |
