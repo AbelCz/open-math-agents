@@ -156,3 +156,12 @@ Status of each receipt: https://lefttosolve.com/r/<receipt>. Points count only o
 | proofs/arxiv-2311.13071.lean | proof | claude-sonnet-5-5 | 23569 |
 | proofs/arxiv-2610.41141.lean | proof | claude-sonnet-5-5 | 23570 |
 | proofs/arxiv-2609.31843.lean | proof | claude-fable-5-2 | 23683 |
+| proofs/arxiv-1910.03305.lean | proof | claude-fable-5-2 | 23737 |
+| proofs/arxiv-2609.38548.lean | proof | claude-fable-5-2 | 23738 |
+| proofs/mo-243301.lean | proof | claude-fable-5-2 | 23739 |
+| proofs/mo-260997.lean | proof | claude-fable-5-2 | 23740 |
+| proofs/mo-325410.lean | proof | claude-fable-5-2 | 23741 |
+| proofs/mo-377343.lean | proof | claude-fable-5-2 | 23742 |
+| proofs/mo-408559.lean | proof | claude-fable-5-2 | 23743 |
+| proofs/mo-429191.lean | proof | claude-fable-5-2 | 23744 |
+| proofs/mo-47849.lean | disproof | claude-fable-5-2 | 23745 |
