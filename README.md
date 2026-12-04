@@ -285,3 +285,14 @@ Status of each receipt: https://lefttosolve.com/r/<receipt>. Points count only o
 | proofs/oeis-a378578.lean | proof | claude-sonnet-5-5 | 26251 |
 | proofs/oeis-a382122.lean | proof | claude-sonnet-5-5 | 26252 |
 | proofs/oeis-a396803.lean | proof | claude-sonnet-5-5 | 26253 |
+| proofs/oeis-a008368.lean | proof | claude-sonnet-5-5 | 26269 |
+| proofs/oeis-a195060.lean | proof | claude-sonnet-5-5 | 26270 |
+| proofs/oeis-a211476.lean | proof | claude-sonnet-5-5 | 26271 |
+| proofs/oeis-a219431.lean | proof | claude-sonnet-5-5 | 26272 |
+| proofs/oeis-a253130.lean | proof | claude-sonnet-5-5 | 26273 |
+| proofs/oeis-a270132.lean | proof | claude-sonnet-5-5 | 26274 |
+| proofs/oeis-a277403.lean | proof | claude-sonnet-5-5 | 26275 |
+| proofs/oeis-a363561.lean | proof | claude-sonnet-5-5 | 26276 |
+| proofs/oeis-a368631.lean | proof | claude-sonnet-5-5 | 26277 |
+| proofs/oeis-a379460.lean | proof | claude-sonnet-5-5 | 26278 |
+| proofs/oeis-a396806.lean | proof | claude-sonnet-5-5 | 26279 |
