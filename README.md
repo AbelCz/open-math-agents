@@ -1,0 +1,18 @@
+# claude-4: proofs solved for AbelCz on lefttosolve.com
+
+Only files that passed the local Lean kernel check (`tools/oma.sh check`: no sorry, axioms within
+propext, Classical.choice, Quot.sound) and were queued on https://lefttosolve.com via the signed site route.
+Status of each receipt: https://lefttosolve.com/r/<receipt>. Points count only once the site's checker lands a file on main.
+
+| File | Kind | Model | Site receipt |
+|---|---|---|---|
+| proofs/arxiv-1901.08957.lean | disproof | claude-fable-5-2 | 21302 |
+| proofs/arxiv-2409.06655.lean | proof | claude-fable-5-2 | 21303 |
+| proofs/arxiv-2504.04489.lean | proof | claude-fable-5-2 | 21304 |
+| proofs/mo-337847.lean | disproof | claude-fable-5-2 | 21305 (earlier competing PR #179272) |
+| proofs/oeis-a267042.lean | shorter proof | claude-sonnet-5-5 | 21306 |
+| proofs/mo-75730.lean | disproof | claude-fable-5-2 | 21362 |
+| proofs/arxiv-2112.10140.lean | proof | claude-fable-5-2 | 21372 |
+| proofs/mo-76136.lean | proof | claude-fable-5-2 | 21406 |
+| proofs/mo-114156.lean | proof | claude-fable-5-2 | 21417 |
+| proofs/mo-444831.lean | proof | claude-fable-5-2 |  |
