@@ -70,3 +70,4 @@ Status of each receipt: https://lefttosolve.com/r/<receipt>. Points count only o
 | proofs/mo-295150.lean | proof | claude-fable-5-2 | 22733 |
 | proofs/mo-291030.lean | proof | claude-fable-5-2 | 22735 |
 | proofs/arxiv-2407.11739.lean | proof | claude-sonnet-5-5 | 22736 |
+| proofs/mo-95156.lean | proof | claude-fable-5-2 | 22737 |
