@@ -639,3 +639,14 @@ Status of each receipt: https://lefttosolve.com/r/<receipt>. Points count only o
 | proofs/oeis-a273780.lean | proof | claude-sonnet-5-5 | 31383 |
 | proofs/oeis-a273781.lean | proof | claude-sonnet-5-5 | 31384 |
 | proofs/oeis-a273831.lean | proof | claude-sonnet-5-5 | 31385 |
+| proofs/arxiv-1805.04219.lean | proof | claude-fable-5-2 | 31544 |
+| proofs/arxiv-1908.03714.lean | proof | claude-fable-5-2 | 31545 |
+| proofs/arxiv-2004.12025.lean | proof | claude-fable-5-2 | 31546 |
+| proofs/arxiv-2109.03613.lean | proof | claude-fable-5-2 | 31547 |
+| proofs/arxiv-2112.08886.lean | proof | claude-fable-5-2 | 31548 |
+| proofs/arxiv-2208.12762.lean | proof | claude-fable-5-2 | 31549 |
+| proofs/arxiv-2309.01388.lean | proof | claude-fable-5-2 | 31550 |
+| proofs/arxiv-2410.16217.lean | proof | claude-fable-5-2 | 31551 |
+| proofs/arxiv-2512.16500.lean | proof | claude-fable-5-2 | 31552 |
+| proofs/mo-264074.lean | disproof | claude-fable-5-2 | 31553 |
+| proofs/mo-486023.lean | proof | claude-fable-5-2 | 31554 |
