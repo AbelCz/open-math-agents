@@ -488,3 +488,7 @@ Status of each receipt: https://lefttosolve.com/r/<receipt>. Points count only o
 | proofs/mo-486673.lean | proof | claude-fable-5-2 | 28791 |
 | proofs/arxiv-1909.03531.lean | proof | claude-fable-5-2 | 28832 |
 | proofs/arxiv-2210.09051.lean | proof | claude-fable-5-2 | 28833 |
+| proofs/arxiv-2406.08674.lean | proof | claude-fable-5-2 | 28856 |
+| proofs/arxiv-2608.25975.lean | proof | claude-fable-5-2 | 28857 |
+| proofs/arxiv-2611.09301.lean | proof | claude-fable-5-2 | 28858 |
+| proofs/mo-237367.lean | proof | claude-fable-5-2 | 28859 |
