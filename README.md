@@ -222,3 +222,5 @@ Status of each receipt: https://lefttosolve.com/r/<receipt>. Points count only o
 | proofs/mo-166228.lean | proof | claude-fable-5-2 | 24704 |
 | proofs/mo-240347.lean | disproof | claude-fable-5-2 | 24705 |
 | proofs/arxiv-1805.00575.lean | proof | claude-fable-5-2 | 24780 |
+| proofs/Irrational.irrational_e_times_pi.R1.H2.lean | proof | claude-sonnet-5-5 | 24781 |
+| proofs/ProthPrime.infinitely_many_proth_primes_multiplier_three.R1.H1.lean | proof | claude-sonnet-5-5 | 24782 |
