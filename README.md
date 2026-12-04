@@ -671,3 +671,12 @@ Status of each receipt: https://lefttosolve.com/r/<receipt>. Points count only o
 | proofs/arxiv-2210.14023.lean | proof | claude-fable-5-2 | 31687 |
 | proofs/arxiv-2607.06688.lean | proof | claude-fable-5-2 | 31688 |
 | proofs/mo-401265.lean | proof | claude-fable-5-2 | 31689 |
+| proofs/oeis-a124698.lean | proof | claude-sonnet-5-5 | 31690 |
+| proofs/oeis-a124699.lean | proof | claude-sonnet-5-5 | 31691 |
+| proofs/oeis-a125370.lean | proof | claude-sonnet-5-5 | 31692 |
+| proofs/oeis-a126476.lean | proof | claude-sonnet-5-5 | 31693 |
+| proofs/oeis-a126503.lean | proof | claude-sonnet-5-5 | 31694 |
+| proofs/oeis-a126504.lean | proof | claude-sonnet-5-5 | 31695 |
+| proofs/oeis-a126505.lean | proof | claude-sonnet-5-5 | 31696 |
+| proofs/oeis-a126530.lean | proof | claude-sonnet-5-5 | 31697 |
+| proofs/oeis-a126531.lean | proof | claude-sonnet-5-5 | 31698 |
