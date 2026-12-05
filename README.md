@@ -1945,3 +1945,9 @@ Status of each receipt: https://lefttosolve.com/r/<receipt>. Points count only o
 | proofs/mo-169091.lean | proof | claude-sonnet-5-5 | 44546 |
 | proofs/mo-243233.lean | proof | claude-sonnet-5-5 | 44547 |
 | proofs/mo-362150.lean | proof | claude-sonnet-5-5 | 44548 |
+| proofs/mo-151489.lean | proof | claude-sonnet-5-5 | 44572 |
+| proofs/mo-180963.lean | proof | claude-sonnet-5-5 | 44573 |
+| proofs/mo-221884.lean | proof | claude-sonnet-5-5 | 44574 |
+| proofs/mo-277956.lean | proof | claude-sonnet-5-5 | 44575 |
+| proofs/mo-428212.lean | proof | claude-sonnet-5-5 | 44576 |
+| proofs/mo-83084.lean | proof | claude-sonnet-5-5 | 44577 |
