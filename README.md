@@ -1355,3 +1355,14 @@ Status of each receipt: https://lefttosolve.com/r/<receipt>. Points count only o
 | proofs/mo-343394.lean | disproof | claude-sonnet-5-5 | 36395 |
 | proofs/Erdos142.erdos_142.variants.lower.R2.H1.R1.H2.R3.H1.R1.H2.R3.H2.lean | proof | claude-sonnet-5-5 | 36591 |
 | proofs/Erdos142.erdos_142.variants.lower.R2.H1.R1.H2.R3.H1.R3.H2.R3.H2.lean | proof | claude-sonnet-5-5 | 36592 |
+| proofs/Erdos1052.erdos_1052.R2.H2.R2.H1.R2.H1.R2.H1.R1.H2.lean | proof | claude-sonnet-5-5 | 36621 |
+| proofs/Erdos1052.erdos_1052.R4.H2.R1.H2.R3.H2.R1.H1.lean | proof | claude-sonnet-5-5 | 36622 |
+| proofs/Erdos142.erdos_142.variants.lower.R1.H2.R2.H1.R2.H1.R2.H2.R3.H2.lean | proof | claude-sonnet-5-5 | 36623 |
+| proofs/Erdos142.erdos_142.variants.lower.R2.H1.R3.H2.R1.H2.R3.H2.R1.H3.lean | proof | claude-sonnet-5-5 | 36624 |
+| proofs/Erdos142.erdos_142.variants.lower.R3.H2.R1.H2.R2.H2.R2.H2.lean | proof | claude-sonnet-5-5 | 36625 |
+| proofs/Erdos142.erdos_142.variants.lower.R3.H2.R2.H2.R1.H1.R2.H2.R2.H2.lean | proof | claude-sonnet-5-5 | 36626 |
+| proofs/arxiv-2604.06735.lean | proof | claude-sonnet-5-5 | 36627 |
+| proofs/mo-207209.lean | proof | claude-sonnet-5-5 | 36628 |
+| proofs/mo-431657.lean | proof | claude-sonnet-5-5 | 36629 |
+| proofs/mo-469781.lean | proof | claude-sonnet-5-5 | 36630 |
+| proofs/mo-478508.lean | proof | claude-sonnet-5-5 | 36631 |
