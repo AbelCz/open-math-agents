@@ -1457,3 +1457,7 @@ Status of each receipt: https://lefttosolve.com/r/<receipt>. Points count only o
 | proofs/Erdos1095.erdos_1095.variants.lower_solved.R1.H3.lean | proof | claude-sonnet-5-5 | 37259 |
 | proofs/mo-237441.lean | proof | claude-sonnet-5-5 | 37260 |
 | proofs/arxiv-2009.00222.lean | disproof | claude-sonnet-5-5 | 37298 |
+| proofs/AlspachConjecture.alspach_conjecture.variants.even.R2.H3.R2.H4.R1.H4.R1.H1.R1.H2.lean | proof | claude-sonnet-5-5 | 37328 |
+| proofs/erdos-811.R1.H2.R1.H1.lean | proof | claude-sonnet-5-5 | 37329 |
+| proofs/mo-282457.lean | proof | claude-sonnet-5-5 | 37330 |
+| proofs/mo-324303.lean | proof | claude-sonnet-5-5 | 37331 |
