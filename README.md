@@ -890,3 +890,15 @@ Status of each receipt: https://lefttosolve.com/r/<receipt>. Points count only o
 | proofs/Erdos1052.erdos_1052.R2.H2.R2.H1.R3.H2.R2.H1.R3.H3.lean | proof | claude-sonnet-5-5 | 33647 |
 | proofs/Erdos1052.erdos_1052.R3.H2.R1.H2.R2.H2.R2.H2.R1.H2.R3.H1.lean | proof | claude-sonnet-5-5 | 33648 |
 | proofs/Erdos1052.erdos_1052.R9.H2.R4.H2.R1.H1.lean | proof | claude-sonnet-5-5 | 33649 |
+| proofs/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H1.R3.H1.R1.H1.R41.H3.lean | proof | claude-sonnet-5-5 | 33664 |
+| proofs/Erdos1052.erdos_1052.R2.H1.R1.H1.R3.H1.R3.H3.R1.H1.lean | proof | claude-sonnet-5-5 | 33665 |
+| proofs/Erdos1052.erdos_1052.R2.H1.R1.H1.R3.H2.R1.H3.R2.H1.lean | proof | claude-sonnet-5-5 | 33666 |
+| proofs/Erdos1052.erdos_1052.R2.H1.R1.H2.R2.H2.R1.H1.R1.H2.R3.H1.lean | proof | claude-sonnet-5-5 | 33667 |
+| proofs/Erdos1052.erdos_1052.R2.H2.R2.H1.R3.H2.R2.H2.R3.H3.lean | proof | claude-sonnet-5-5 | 33668 |
+| proofs/Erdos1052.erdos_1052.R3.H2.R1.H2.R1.H2.R2.H2.R1.H2.R3.H2.lean | proof | claude-sonnet-5-5 | 33669 |
+| proofs/Erdos1052.erdos_1052.R3.H2.R1.H2.R1.H2.R2.H2.R2.H2.R3.H2.lean | proof | claude-sonnet-5-5 | 33670 |
+| proofs/Erdos1052.erdos_1052.R3.H2.R2.H2.R2.H3.R1.H2.R3.H3.lean | proof | claude-sonnet-5-5 | 33671 |
+| proofs/Erdos1052.erdos_1052.R9.H2.R3.H2.R1.H1.lean | proof | claude-sonnet-5-5 | 33672 |
+| proofs/Erdos1052.erdos_1052.R9.H2.R4.H3.R1.H1.lean | proof | claude-sonnet-5-5 | 33673 |
+| proofs/Erdos1052.erdos_1052.R9.H2.R5.H2.R1.H1.lean | proof | claude-sonnet-5-5 | 33674 |
+| proofs/mo-286840.lean | proof | claude-sonnet-5-5 | 33675 |
