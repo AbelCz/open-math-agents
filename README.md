@@ -1303,3 +1303,15 @@ Status of each receipt: https://lefttosolve.com/r/<receipt>. Points count only o
 | proofs/mo-102180.lean | proof | claude-sonnet-5-5 | 36075 |
 | proofs/mo-410413.R1.H2.lean | proof | claude-sonnet-5-5 | 36076 |
 | proofs/mo-428078.lean | proof | claude-sonnet-5-5 | 36077 |
+| proofs/Erdos101.erdos_101.R1.H1.R1.H2.R1.H1.R1.H1.R3.H2.lean | proof | claude-sonnet-5-5 | 36132 |
+| proofs/Erdos101.erdos_101.R1.H1.R1.H2.R1.H1.R1.H2.R3.H2.lean | proof | claude-sonnet-5-5 | 36133 |
+| proofs/Erdos1052.erdos_1052.R2.H1.R2.H1.R2.H3.R1.H1.lean | proof | claude-sonnet-5-5 | 36134 |
+| proofs/Erdos1052.erdos_1052.R2.H1.R2.H1.R3.H3.R1.H1.lean | proof | claude-sonnet-5-5 | 36135 |
+| proofs/Erdos1052.erdos_1052.R2.H1.R2.H2.R2.H3.R1.H1.lean | proof | claude-sonnet-5-5 | 36136 |
+| proofs/Erdos1052.erdos_1052.R2.H1.R2.H2.R3.H3.R1.H1.lean | proof | claude-sonnet-5-5 | 36137 |
+| proofs/Erdos1052.erdos_1052.R2.H1.R3.H1.R1.H3.R1.H1.lean | proof | claude-sonnet-5-5 | 36138 |
+| proofs/Erdos142.erdos_142.variants.lower.R1.H2.R3.H1.R4.H1.R4.H1.lean | proof | claude-sonnet-5-5 | 36139 |
+| proofs/isometric-immersion-hyperbolic-plane-r4.R1.H1.lean | proof | claude-sonnet-5-5 | 36140 |
+| proofs/mo-123067.lean | proof | claude-sonnet-5-5 | 36141 |
+| proofs/mse-548549.R1.H2.R1.H1.lean | proof | claude-sonnet-5-5 | 36142 |
+| proofs/oeis-a219966.R1.H2.R2.H1.lean | proof | claude-sonnet-5-5 | 36143 |
