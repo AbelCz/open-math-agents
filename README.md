@@ -1293,3 +1293,13 @@ Status of each receipt: https://lefttosolve.com/r/<receipt>. Points count only o
 | proofs/Erdos1052.erdos_1052.R2.H2.R2.H2.R1.H1.R3.H2.R2.H3.lean | proof | claude-sonnet-5-5 | 35969 |
 | proofs/Erdos142.erdos_142.variants.lower.R3.H2.R3.H2.R2.H2.R3.H2.R2.H1.lean | proof | claude-sonnet-5-5 | 35970 |
 | proofs/mo-235667.lean | disproof | claude-sonnet-5-5 | 35971 |
+| proofs/Arxiv.2607.27197.maxwell_conjecture.variants.polynomial_bound.R4.H2.R1.H1.lean | proof | claude-sonnet-5-5 | 36068 |
+| proofs/Erdos1052.erdos_1052.R1.H2.R2.H3.R1.H2.lean | proof | claude-sonnet-5-5 | 36069 |
+| proofs/Erdos1052.erdos_1052.R2.H2.R2.H1.R3.H2.R1.H2.R3.H2.lean | proof | claude-sonnet-5-5 | 36070 |
+| proofs/Erdos1052.erdos_1052.R2.H2.R2.H1.R3.H2.R2.H1.R2.H3.lean | proof | claude-sonnet-5-5 | 36071 |
+| proofs/Erdos1052.erdos_1052.R2.H2.R2.H1.R3.H3.R3.H2.R3.H2.lean | proof | claude-sonnet-5-5 | 36072 |
+| proofs/Erdos1052.erdos_1052.R2.H2.R3.H1.R3.H2.R4.H1.lean | proof | claude-sonnet-5-5 | 36073 |
+| proofs/Erdos1052.erdos_1052.R3.H2.R14.H2.R3.H2.lean | proof | claude-sonnet-5-5 | 36074 |
+| proofs/mo-102180.lean | proof | claude-sonnet-5-5 | 36075 |
+| proofs/mo-410413.R1.H2.lean | proof | claude-sonnet-5-5 | 36076 |
+| proofs/mo-428078.lean | proof | claude-sonnet-5-5 | 36077 |
