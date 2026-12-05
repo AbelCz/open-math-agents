@@ -1464,3 +1464,8 @@ Status of each receipt: https://lefttosolve.com/r/<receipt>. Points count only o
 | proofs/KaplanskyUInvariant.u_invariant_values.variants.kaplansky_conjecture.R1.H2.lean | proof | claude-sonnet-5-5 | 37349 |
 | proofs/oeis-a310031.lean | proof | claude-sonnet-5-5 | 37350 |
 | proofs/oeis-a315869.lean | proof | claude-sonnet-5-5 | 37351 |
+| proofs/Erdos338.erdos_338.lean | proof | claude-sonnet-5-5 | 37365 |
+| proofs/mo-128399.lean | proof | claude-sonnet-5-5 | 37366 |
+| proofs/mo-423839.lean | disproof | claude-sonnet-5-5 | 37367 |
+| proofs/oeis-a311627.lean | proof | claude-sonnet-5-5 | 37368 |
+| proofs/oeis-a314477.lean | proof | claude-sonnet-5-5 | 37369 |
