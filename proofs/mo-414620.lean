@@ -23,34 +23,52 @@ lemma tilt_null {k n : ℕ} (μ : Measure (Fin k → ℝ)) [IsProbabilityMeasure
   rw [Measure.dirac_apply' _ (measurableSet_singleton b).compl]
   simp
 
+
+open MeasureTheory OMA.S_mo_414620
+
 theorem OMA.solution : type_of% @OMA.S_mo_414620.main := by
   intro k n μ _ φ hφ U _ _ hU
   constructor
   · intro h
     by_contra hk
-    have hμ : InFamily μ φ U μ :=
-      ⟨inferInstance, 1, one_pos, 0, hU, by simp [exponentialTilt]⟩
-    have hd : ∀ b : Fin k → ℝ, InFamily μ φ U (Measure.dirac b) := by
+    have hμ : InFamily μ φ U μ := by
+      refine ⟨inferInstance, 1, one_pos, 0, hU, ?_⟩
+      simp [exponentialTilt]
+    have key : ∀ b : Fin k → ℝ, 0 < μ {a : Fin k → ℝ | a = b} := by
       intro b
-      have := h μ hμ 0 b
-      simpa [Measure.map_const] using this
-    have h0 := tilt_null μ φ hφ U 0 (hd 0)
-    have h1 := tilt_null μ φ hφ U 1 (hd 1)
-    have hne : (0 : Fin k → ℝ) ≠ 1 := by
-      intro e
-      have := congrFun e ⟨0, Nat.pos_of_ne_zero hk⟩
-      simp at this
-    have hcov : (Set.univ : Set (Fin k → ℝ)) ⊆ {0}ᶜ ∪ {1}ᶜ := by
-      intro y _
-      by_cases hy : y = 0
-      · right; simp [hy, hne]
-      · left; simpa using hy
-    have : μ Set.univ ≤ 0 := by
-      calc μ Set.univ ≤ μ ({0}ᶜ ∪ {1}ᶜ) := measure_mono hcov
-        _ ≤ μ {0}ᶜ + μ {1}ᶜ := measure_union_le _ _
-        _ = 0 := by rw [h0, h1, add_zero]
-    simp at this
-  · rintro rfl ν hν A b
+      have h1 := (h μ hμ 0 b).2
+      obtain ⟨C, _, x, _, hx⟩ := h1
+      by_contra hb
+      have hb0 : μ {a : Fin k → ℝ | a = b} = 0 := by simpa using hb
+      have hsing : μ {b} = 0 := by simpa using hb0
+      have hprob : IsProbabilityMeasure (μ.map (fun x => (0 : (Fin k → ℝ) →ₗ[ℝ] (Fin k → ℝ)) x + b)) :=
+        (h μ hμ 0 b).1
+      have hmap : (μ.map (fun x => (0 : (Fin k → ℝ) →ₗ[ℝ] (Fin k → ℝ)) x + b)) {b} = 1 := by
+        have : (fun x : Fin k → ℝ => (0 : (Fin k → ℝ) →ₗ[ℝ] (Fin k → ℝ)) x + b) ⁻¹' {b} = Set.univ := by
+          ext x; simp
+        rw [Measure.map_apply (by fun_prop) (measurableSet_singleton b), this]
+        simp
+      rw [hx] at hmap
+      have hz : (exponentialTilt μ φ C x) {b} = 0 := by
+        unfold exponentialTilt
+        exact withDensity_absolutelyContinuous _ _ hsing
+      rw [hz] at hmap
+      exact zero_ne_one hmap
+    have hc := Measure.countable_meas_level_set_pos (μ := μ) (g := id) measurable_id
+    have hall : (Set.univ : Set (Fin k → ℝ)).Countable := by
+      refine hc.mono ?_
+      intro b _
+      exact key b
+    have hk' : 0 < k := Nat.pos_of_ne_zero hk
+    have hinj : Function.Injective (fun r : ℝ => (fun _ : Fin k => r)) := by
+      intro r s hrs
+      exact congrFun hrs ⟨0, hk'⟩
+    have : (Set.univ : Set ℝ).Countable := by
+      have := hall.preimage hinj
+      simpa using this
+    exact Cardinal.not_countable_real this
+  · intro hk ν hν A b
+    subst hk
     have : (fun x : Fin 0 → ℝ => A x + b) = id := by
       funext x; exact Subsingleton.elim _ _
     rw [this, Measure.map_id]
