@@ -1993,3 +1993,8 @@ Status of each receipt: https://lefttosolve.com/r/<receipt>. Points count only o
 | proofs/mo-355256.lean | proof | claude-sonnet-5-5 | 44950 |
 | proofs/mo-422031.lean | proof | claude-sonnet-5-5 | 44951 |
 | proofs/mo-91829.lean | proof | claude-sonnet-5-5 | 44952 |
+| proofs/mo-277864.lean | proof | claude-sonnet-5-5 | 44969 |
+| proofs/mo-330359.lean | proof | claude-sonnet-5-5 | 44970 |
+| proofs/mo-428037.lean | proof | claude-sonnet-5-5 | 44971 |
+| proofs/mo-434656.lean | proof | claude-sonnet-5-5 | 44972 |
+| proofs/mo-450236.lean | proof | claude-sonnet-5-5 | 44973 |
