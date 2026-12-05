@@ -1378,3 +1378,10 @@ Status of each receipt: https://lefttosolve.com/r/<receipt>. Points count only o
 | proofs/OeisA259667.conjecture_1.R1.H2.R2.H1.lean | proof | claude-sonnet-5-5 | 36663 |
 | proofs/mo-239166.lean | proof | claude-sonnet-5-5 | 36664 |
 | proofs/mo-432432.R1.H2.R1.H1.lean | proof | claude-sonnet-5-5 | 36665 |
+| proofs/Erdos101.erdos_101.R3.H2.R5.H2.R1.H2.R3.H1.lean | proof | claude-sonnet-5-5 | 36684 |
+| proofs/Erdos1052.erdos_1052.R2.H1.R1.H1.R1.H2.R2.H2.R3.H3.lean | proof | claude-sonnet-5-5 | 36685 |
+| proofs/Erdos1052.erdos_1052.R2.H1.R1.H1.R2.H1.R3.H3.R3.H3.lean | proof | claude-sonnet-5-5 | 36686 |
+| proofs/Erdos1052.erdos_1052.R3.H2.R1.H2.R1.H2.R3.H3.R3.H2.lean | proof | claude-sonnet-5-5 | 36687 |
+| proofs/Erdos142.erdos_142.variants.lower.R30.H2.R1.H1.R1.H2.lean | proof | claude-sonnet-5-5 | 36688 |
+| proofs/mo-88260.lean | proof | claude-sonnet-5-5 | 36689 |
+| proofs/oeis-a367711.R1.H2.R2.H1.lean | proof | claude-sonnet-5-5 | 36690 |
