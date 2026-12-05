@@ -1980,3 +1980,6 @@ Status of each receipt: https://lefttosolve.com/r/<receipt>. Points count only o
 | proofs/mo-210237.lean | proof | claude-sonnet-5-5 | 44869 |
 | proofs/mo-357764.lean | proof | claude-sonnet-5-5 | 44870 |
 | proofs/mo-376132.lean | proof | claude-sonnet-5-5 | 44871 |
+| proofs/mo-13805.lean | proof | claude-sonnet-5-5 | 44879 |
+| proofs/mo-201108.lean | disproof | claude-sonnet-5-5 | 44880 |
+| proofs/mo-248049.lean | proof | claude-sonnet-5-5 | 44881 |
