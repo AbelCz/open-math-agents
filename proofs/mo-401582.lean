@@ -1,82 +1,63 @@
 import OMAStatements.S_mo_401582
+import Mathlib
 
-open OMA.S_mo_401582 Polynomial
-
+open OMA.S_mo_401582 in
 theorem OMA.solution : type_of% @OMA.S_mo_401582.main := by
-  intro h d a b hh ha hb hmom
+  intro h d a b hh ha hb hk
   classical
-  set S : Finset ℝ := a.support ∪ b.support with hS
-  have hSa : a.support ⊆ S := Finset.subset_union_left
-  have hSb : b.support ⊆ S := Finset.subset_union_right
-  have hcard : S.card ≤ 2 * d :=
-    (Finset.card_union_le a.support b.support).trans (by omega)
-  have hma : ∀ k, moment a k = ∑ r ∈ S, a r * r ^ k := fun k =>
-    Finsupp.sum_of_support_subset a hSa _ (fun _ _ => by simp)
-  have hmb : ∀ k, moment b k = ∑ r ∈ S, b r * r ^ k := fun k =>
-    Finsupp.sum_of_support_subset b hSb _ (fun _ _ => by simp)
-  have hqa : ∀ k, quadraticValue a h k = ∑ r ∈ S, a r * ((1 - r) / h) * r ^ (2 * k) := fun k =>
-    Finsupp.sum_of_support_subset a hSa _ (fun _ _ => by simp)
-  have hqb : ∀ k, quadraticValue b h k = ∑ r ∈ S, b r * ((1 - r) / h) * r ^ (2 * k) := fun k =>
-    Finsupp.sum_of_support_subset b hSb _ (fun _ _ => by simp)
-  -- all moments below 2d of the difference vanish
-  have hc : ∀ j < 2 * d, ∑ r ∈ S, (a r - b r) * r ^ j = 0 := by
-    intro j hj
-    obtain ⟨k, rfl | rfl⟩ := Nat.even_or_odd' j
-    · have := (hmom k (by omega)).1
-      rw [hma, hmb] at this
-      simp only [sub_mul, Finset.sum_sub_distrib]
+  set s : Finset ℝ := a.support ∪ b.support with hsdef
+  have hs : s.card ≤ 2 * d := (Finset.card_union_le _ _).trans (by omega)
+  have hsa : a.support ⊆ s := Finset.subset_union_left
+  have hsb : b.support ⊆ s := Finset.subset_union_right
+  have hm : ∀ (c : ℝ →₀ ℝ), c.support ⊆ s → ∀ m, moment c m = ∑ r ∈ s, c r * r ^ m := by
+    intro c hc m
+    unfold moment
+    exact Finsupp.sum_of_support_subset c hc _ (by simp)
+  have hq : ∀ (c : ℝ →₀ ℝ), c.support ⊆ s → ∀ k, quadraticValue c h k =
+      (∑ r ∈ s, c r * r ^ (2 * k) - ∑ r ∈ s, c r * r ^ (2 * k + 1)) / h := by
+    intro c hc k
+    unfold quadraticValue
+    rw [Finsupp.sum_of_support_subset c hc _ (by simp), ← Finset.sum_sub_distrib, Finset.sum_div]
+    apply Finset.sum_congr rfl
+    intro r _
+    field_simp
+    ring
+  have hmom : ∀ m, m < 2 * d → ∑ r ∈ s, a r * r ^ m = ∑ r ∈ s, b r * r ^ m := by
+    intro m hmd
+    obtain ⟨k, hk2 | hk2⟩ := Nat.even_or_odd' m
+    · subst hk2
+      have := (hk k (by omega)).1
+      rwa [hm a hsa, hm b hsb] at this
+    · subst hk2
+      have h1 := hk k (by omega)
+      have e1 := h1.1
+      have e2 := h1.2
+      rw [hm a hsa, hm b hsb] at e1
+      rw [hq a hsa, hq b hsb] at e2
+      have e3 := e2
+      field_simp at e3
       linarith
-    · have h1 := (hmom k (by omega)).1
-      have h2 := (hmom k (by omega)).2
-      rw [hma, hmb] at h1
-      rw [hqa, hqb] at h2
-      have e : ∀ m : ℝ →₀ ℝ, ∑ r ∈ S, m r * ((1 - r) / h) * r ^ (2 * k) =
-          (∑ r ∈ S, m r * r ^ (2 * k) - ∑ r ∈ S, m r * r ^ (2 * k + 1)) / h := by
-        intro m
-        rw [← Finset.sum_sub_distrib, Finset.sum_div]
-        refine Finset.sum_congr rfl fun r _ => ?_
-        field_simp
-        ring
-      rw [e a, e b, div_left_inj' hh] at h2
-      simp only [sub_mul, Finset.sum_sub_distrib]
-      linarith
-  have hP : ∀ P : ℝ[X], P.natDegree < 2 * d → ∑ r ∈ S, (a r - b r) * P.eval r = 0 := by
-    intro P hPd
-    have : ∀ r : ℝ, P.eval r = ∑ j ∈ Finset.range (2 * d), P.coeff j * r ^ j := fun r =>
-      Polynomial.eval_eq_sum_range' hPd r
-    simp only [this, Finset.mul_sum]
-    rw [Finset.sum_comm]
-    refine Finset.sum_eq_zero fun j hj => ?_
-    have := hc j (Finset.mem_range.mp hj)
-    calc ∑ r ∈ S, (a r - b r) * (P.coeff j * r ^ j)
-        = P.coeff j * ∑ r ∈ S, (a r - b r) * r ^ j := by
-          rw [Finset.mul_sum]; exact Finset.sum_congr rfl fun r _ => by ring
-      _ = 0 := by rw [this, mul_zero]
-  ext r0
-  by_cases hr0 : r0 ∈ S
-  · set P : ℝ[X] := ∏ s ∈ S.erase r0, (X - C s) with hPdef
-    have hdeg : P.natDegree < 2 * d := by
-      have h1 : P.natDegree = (S.erase r0).card := by
-        rw [hPdef, Polynomial.natDegree_prod_of_monic _ _ (fun s _ => monic_X_sub_C s)]
-        simp
-      rw [h1, Finset.card_erase_of_mem hr0]
-      have : 0 < S.card := Finset.card_pos.mpr ⟨r0, hr0⟩
-      omega
-    have hsum := hP P hdeg
-    rw [Finset.sum_eq_single r0] at hsum
-    · have hne : P.eval r0 ≠ 0 := by
-        rw [hPdef, Polynomial.eval_prod]
-        refine Finset.prod_ne_zero_iff.mpr fun s hs => ?_
-        simp only [eval_sub, eval_X, eval_C]
-        exact sub_ne_zero.mpr (Finset.ne_of_mem_erase hs).symm
-      have := (mul_eq_zero.mp hsum).resolve_right hne
-      linarith
-    · intro s hs hsr
-      have : P.eval s = 0 := by
-        rw [hPdef, Polynomial.eval_prod]
-        exact Finset.prod_eq_zero (Finset.mem_erase.mpr ⟨hsr, hs⟩) (by simp)
-      rw [this, mul_zero]
-    · intro h; exact absurd hr0 h
-  · have h1 : a r0 = 0 := Finsupp.notMem_support_iff.mp fun h => hr0 (hSa h)
-    have h2 : b r0 = 0 := Finsupp.notMem_support_iff.mp fun h => hr0 (hSb h)
+  let e := s.equivFin.symm
+  have key := Matrix.eq_zero_of_forall_pow_sum_mul_pow_eq_zero
+    (f := fun j : Fin s.card => ((e j : s) : ℝ)) (v := fun j => a (e j) - b (e j))
+    (fun i j hij => e.injective (Subtype.ext hij))
+    (fun i => by
+      have hi : (i : ℕ) < 2 * d := lt_of_lt_of_le i.2 hs
+      have h1 : ∑ j : Fin s.card, (a (e j) - b (e j)) * ((e j : s) : ℝ) ^ (i : ℕ) =
+          ∑ x : s, (a x - b x) * (x : ℝ) ^ (i : ℕ) :=
+        Equiv.sum_comp e (fun x : s => (a x - b x) * (x : ℝ) ^ (i : ℕ))
+      rw [h1, Finset.sum_coe_sort s (fun r : ℝ => (a r - b r) * r ^ (i : ℕ))]
+      simp_rw [sub_mul]
+      rw [Finset.sum_sub_distrib, hmom i hi, sub_self])
+  ext r
+  by_cases hr : r ∈ s
+  · have := congrFun key (e.symm ⟨r, hr⟩)
+    simp at this
+    linarith
+  · have h1 : a r = 0 := by
+      by_contra hne
+      exact hr (hsa (Finsupp.mem_support_iff.2 hne))
+    have h2 : b r = 0 := by
+      by_contra hne
+      exact hr (hsb (Finsupp.mem_support_iff.2 hne))
     rw [h1, h2]
