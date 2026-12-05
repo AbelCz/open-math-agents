@@ -1680,3 +1680,9 @@ Status of each receipt: https://lefttosolve.com/r/<receipt>. Points count only o
 | proofs/Erdos396.erdos_396.R1.H2.R2.H2.R2.H2.R1.H2.R1.H2.R3.H2.R1.H1.lean | proof | claude-sonnet-5-5 | 42438 |
 | proofs/Erdos396.erdos_396.R1.H2.R2.H2.R2.H2.R1.H2.R2.H3.R1.H1.lean | proof | claude-sonnet-5-5 | 42439 |
 | proofs/Erdos396.erdos_396.R1.H2.R2.H2.R2.H2.R1.H2.R2.H3.R2.H2.R1.H1.lean | proof | claude-sonnet-5-5 | 42440 |
+| proofs/Erdos101.erdos_101.R1.H1.R2.H2.R1.H2.R4.H2.R3.H1.lean | proof | claude-sonnet-5-5 | 42474 |
+| proofs/Erdos101.erdos_101.R10.H1.lean | proof | claude-sonnet-5-5 | 42475 |
+| proofs/Erdos101.erdos_101.R3.H2.R10.H2.R1.H1.lean | proof | claude-sonnet-5-5 | 42476 |
+| proofs/Erdos142.erdos_142.variants.lower.R3.H2.R2.H1.R2.H2.R1.H4.R31.H1.lean | proof | claude-sonnet-5-5 | 42477 |
+| proofs/Erdos396.erdos_396.R1.H2.R2.H2.R3.H2.R1.H2.R1.H2.R2.H2.R1.H1.lean | proof | claude-sonnet-5-5 | 42478 |
+| proofs/oeis-a283849.lean | proof | claude-sonnet-5-5 | 42479 |
