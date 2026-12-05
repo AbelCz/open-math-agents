@@ -2011,3 +2011,4 @@ Status of each receipt: https://lefttosolve.com/r/<receipt>. Points count only o
 | proofs/mo-393746.lean | proof | claude-sonnet-5-5 | 45062 |
 | proofs/mo-433010.lean | proof | claude-sonnet-5-5 | 45063 |
 | proofs/mo-460203.lean | proof | claude-sonnet-5-5 | 45064 |
+| proofs/mo-342035.lean | proof | claude-sonnet-5-5 | 45078 |
