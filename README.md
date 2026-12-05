@@ -990,3 +990,7 @@ Status of each receipt: https://lefttosolve.com/r/<receipt>. Points count only o
 | proofs/Erdos1052.erdos_1052.R2.H2.R3.H1.R3.H2.R1.H1.R3.H1.lean | proof | claude-sonnet-5-5 | 33956 |
 | proofs/arxiv-1905.03369.lean | proof | claude-sonnet-5-5 | 33957 |
 | proofs/oeis-a266614.lean | proof | claude-sonnet-5-5 | 33958 |
+| proofs/Erdos1052.erdos_1052.R1.H2.R6.H2.R2.H2.R1.H1.lean | proof | claude-sonnet-5-5 | 33985 |
+| proofs/Erdos1052.erdos_1052.R11.H2.R2.H2.R1.H1.lean | proof | claude-sonnet-5-5 | 33986 |
+| proofs/Erdos1052.erdos_1052.R2.H1.R1.H1.R1.H1.R1.H1.R3.H2.R1.H1.lean | proof | claude-sonnet-5-5 | 33987 |
+| proofs/Erdos1052.erdos_1052.R2.H2.R3.H1.R3.H2.R1.H2.R3.H1.lean | proof | claude-sonnet-5-5 | 33988 |
