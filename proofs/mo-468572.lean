@@ -1,42 +1,46 @@
 import OMAStatements.S_mo_468572
+import Mathlib
 
 open WeakDual
 
 theorem OMA.solution : type_of% @OMA.S_mo_468572.main := by
   intro A _ _ _
-  have hker : ∀ φ ψ : characterSpace ℂ A, RingHom.ker φ = RingHom.ker ψ → φ = ψ := by
-    intro φ ψ h
-    ext a
-    have h1 : a - algebraMap ℂ A (φ a) ∈ RingHom.ker φ := by
-      simp [RingHom.mem_ker, AlgHomClass.commutes]
-    rw [h] at h1
-    simp [RingHom.mem_ker, AlgHomClass.commutes] at h1
-    exact (sub_eq_zero.mp h1).symm
-  have hmax : ∀ φ : characterSpace ℂ A, (RingHom.ker φ).IsMaximal := by
-    intro φ
-    refine RingHom.ker_isMaximal_of_surjective (φ : A →+* ℂ) ?_
-    intro z
-    exact ⟨algebraMap ℂ A z, by simp [AlgHomClass.commutes]⟩
-  refine ⟨?_, ?_⟩
-  · intro x z
+  refine ⟨fun x z => ?_, fun I => ?_⟩
+  · rw [WeakDual.CharacterSpace.mem_spectrum_iff_exists]
     constructor
-    · intro hz
-      obtain ⟨f, hf⟩ := WeakDual.CharacterSpace.mem_spectrum_iff_exists.mp hz
-      exact ⟨CharacterSpace.toAlgHom f, hf⟩
-    · rintro ⟨φ, rfl⟩
-      exact AlgHom.apply_mem_spectrum φ x
-  · intro I
+    · rintro ⟨f, hf⟩
+      exact ⟨CharacterSpace.equivAlgHom f, hf⟩
+    · rintro ⟨φ, hφ⟩
+      exact ⟨CharacterSpace.equivAlgHom.symm φ, by simpa using hφ⟩
+  · have key : ∀ (φ ψ : A →ₐ[ℂ] ℂ), (∀ a, φ a = 0 ↔ ψ a = 0) → φ = ψ := by
+      intro φ ψ h
+      apply AlgHom.ext
+      intro a
+      have h1 : φ (a - algebraMap ℂ A (φ a)) = 0 := by simp
+      have h2 := (h _).mp h1
+      simp at h2
+      exact (sub_eq_zero.mp h2).symm
+    have hne : ∀ f : characterSpace ℂ A, RingHom.ker f ≠ ⊤ := by
+      intro f h
+      have : (1 : A) ∈ RingHom.ker f := by rw [h]; trivial
+      rw [RingHom.mem_ker] at this
+      have h1 : f 1 = 1 := map_one f
+      rw [h1] at this
+      exact one_ne_zero this
     constructor
     · intro hI
-      refine ⟨Ideal.toCharacterSpace I, ?_, ?_⟩
-      · have hle : I ≤ RingHom.ker (Ideal.toCharacterSpace I) := fun a ha =>
-          Ideal.toCharacterSpace_apply_eq_zero_of_mem I ha
-        exact (hI.eq_of_le (hmax _).ne_top hle).symm
+      have hI' : RingHom.ker I.toCharacterSpace = I :=
+        (hI.eq_of_le (hne _) (fun a ha => by
+          rw [RingHom.mem_ker]; exact I.toCharacterSpace_apply_eq_zero_of_mem ha)).symm
+      refine ⟨I.toCharacterSpace, hI', ?_⟩
       · intro ψ hψ
-        apply hker
-        rw [hψ]
-        have hle : I ≤ RingHom.ker (Ideal.toCharacterSpace I) := fun a ha =>
-          Ideal.toCharacterSpace_apply_eq_zero_of_mem I ha
-        exact (hI.eq_of_le (hmax _).ne_top hle)
-    · rintro ⟨φ, rfl, -⟩
-      exact hmax φ
+        have hψ' : RingHom.ker ψ = RingHom.ker I.toCharacterSpace := hψ.trans hI'.symm
+        have := key (CharacterSpace.equivAlgHom ψ) (CharacterSpace.equivAlgHom I.toCharacterSpace)
+          (fun a => by
+            have := SetLike.ext_iff.mp hψ' a
+            simpa [RingHom.mem_ker] using this)
+        exact CharacterSpace.equivAlgHom.injective this
+    · rintro ⟨φ, hφ, -⟩
+      rw [← hφ]
+      exact RingHom.ker_isMaximal_of_surjective φ
+        (fun c => ⟨algebraMap ℂ A c, (CharacterSpace.equivAlgHom φ).commutes c⟩)
