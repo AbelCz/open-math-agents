@@ -1,72 +1,58 @@
 import OMAStatements.S_mo_262877
+import Mathlib
 
-open OMA.S_mo_262877
-
+open OMA.S_mo_262877 in
 theorem OMA.solution : type_of% @OMA.S_mo_262877.main := by
-  intro R _ _ _ _ K hKs A hAs ε T hT
-  have hsm : ∀ (c : ℂ), ∀ x ∈ K, c • x ∈ K := by
-    intro c x hx
-    rw [Algebra.smul_def]
-    exact K.mul_mem_left _ _ hx
-  have hDa : ∀ a ∈ A, (T - star T) * a ∈ K := fun a ha => (hT a ha).2.2
-  have hDa' : ∀ a ∈ A, a * (T - star T) ∈ K := by
+  intro R _ _ _ _ K hKstar 𝒜 h𝒜 ε T hT
+  have hKsmul : ∀ (c : ℂ) (x : R), x ∈ K → c • x ∈ K := fun c x hx => by
+    rw [Algebra.smul_def]; exact K.mul_mem_left _ _ hx
+  set D : R := T - star T with hDdef
+  have hD : ∀ a ∈ 𝒜, D * a ∈ K := fun a ha => (hT a ha).2.2
+  have hD' : ∀ a ∈ 𝒜, a * D ∈ K := by
     intro a ha
-    have h := hKs _ (hDa (star a) (hAs a ha))
-    have : star ((T - star T) * star a) = - (a * (T - star T)) := by
-      simp [star_mul, star_sub, mul_sub]
-    rw [this] at h
-    simpa using K.neg_mem h
-  have e0 : ∀ a ∈ A, (T - star T) * (T * a) ∈ K := by
-    intro a ha
-    obtain ⟨h1, -, -⟩ := hT a ha
-    have : T * a = (T * a - ε a • (a * T)) + ε a • (a * T) := by abel
-    rw [this, mul_add]
-    refine K.add_mem (K.mul_mem_left _ _ h1) ?_
-    rw [mul_smul_comm]
-    refine hsm _ _ ?_
-    rw [← mul_assoc]
-    exact K.mul_mem_right _ _ (hDa a ha)
+    have h1 := hKstar _ (hD (star a) (h𝒜 a ha))
+    have h2 : star (D * star a) = -(a * D) := by
+      simp [hDdef, star_mul, mul_sub]
+    rw [h2] at h1
+    simpa using K.neg_mem h1
+  set S : R := (1 / 2 : ℂ) • (T + star T) with hS
+  have hSD : S = T - (1 / 2 : ℂ) • D := by
+    rw [hS, hDdef]; module
+  have hSstar : star S = S := by
+    rw [hS]; simp [star_smul, add_comm]
   refine ⟨?_, ?_, ?_⟩
   · intro a ha
     obtain ⟨h1, h2, h3⟩ := hT a ha
-    have hS : star ((1 / 2 : ℂ) • (T + star T)) = (1 / 2 : ℂ) • (T + star T) := by
-      simp [star_smul, add_comm]
     refine ⟨?_, ?_, ?_⟩
-    · have : (1 / 2 : ℂ) • (T + star T) * a - ε a • (a * ((1 / 2 : ℂ) • (T + star T))) =
-          (T * a - ε a • (a * T)) + (-(1/2 : ℂ)) • ((T - star T) * a)
-            + (ε a / 2) • (a * (T - star T)) := by
-        simp only [smul_mul_assoc, mul_smul_comm, mul_add, add_mul, mul_sub, sub_mul, smul_add, smul_sub,
-          smul_smul]
+    · have : S * a - ε a • (a * S) = (T * a - ε a • (a * T)) - (1 / 2 : ℂ) • (D * a)
+          + ((ε a) / 2) • (a * D) := by
+        rw [hSD]
+        simp only [sub_mul, mul_sub, smul_mul_assoc, mul_smul_comm, smul_sub, smul_smul]
         module
       rw [this]
-      exact K.add_mem (K.add_mem h1 (hsm _ _ (hDa a ha))) (hsm _ _ (hDa' a ha))
-    · have : ((1 / 2 : ℂ) • (T + star T) * ((1 / 2 : ℂ) • (T + star T)) - 1) * a =
-          (1/4 : ℂ) • (4 • ((T * T - 1) * a) - 2 • (T * ((T - star T) * a))
-            - 2 • ((T - star T) * ((T * a - ε a • (a * T))))
-            - (2 * ε a) • (((T - star T) * a) * T) + (T - star T) * ((T - star T) * a)) := by
-        simp only [smul_mul_assoc, mul_smul_comm, mul_add, add_mul, mul_sub, sub_mul, smul_add, smul_sub,
-          smul_smul, mul_assoc]
+      exact K.add_mem (K.sub_mem h1 (hKsmul _ _ (hD a ha))) (hKsmul _ _ (hD' a ha))
+    · have hTa : D * (T * a) ∈ K := by
+        have : T * a = (T * a - ε a • (a * T)) + ε a • (a * T) := by abel
+        rw [this, mul_add, mul_smul_comm, ← mul_assoc]
+        exact K.add_mem (K.mul_mem_left _ _ h1) (hKsmul _ _ (K.mul_mem_right _ _ (hD a ha)))
+      have : (S * S - 1) * a = (T * T - 1) * a - (1 / 2 : ℂ) • (T * (D * a))
+          - (1 / 2 : ℂ) • (D * (T * a)) + (1 / 4 : ℂ) • (D * (D * a)) := by
+        rw [hSD]
+        simp only [sub_mul, mul_sub, smul_mul_assoc, mul_smul_comm, smul_sub, smul_smul, mul_assoc]
         module
       rw [this]
-      refine hsm _ _ (K.add_mem (K.sub_mem (K.sub_mem (K.sub_mem ?_ ?_) ?_) ?_) ?_)
-      · have : (4 : ℕ) • ((T * T - 1) * a) = ((4:ℕ):ℂ) • ((T * T - 1) * a) := (Nat.cast_smul_eq_nsmul ℂ _ _).symm
-        rw [this]; exact hsm _ _ h2
-      · have : (2 : ℕ) • (T * ((T - star T) * a)) = ((2:ℕ):ℂ) • (T * ((T - star T) * a)) := (Nat.cast_smul_eq_nsmul ℂ _ _).symm
-        rw [this]; exact hsm _ _ (K.mul_mem_left _ _ (hDa a ha))
-      · have : (2 : ℕ) • ((T - star T) * (T * a - ε a • (a * T))) = ((2:ℕ):ℂ) • ((T - star T) * (T * a - ε a • (a * T))) := (Nat.cast_smul_eq_nsmul ℂ _ _).symm
-        rw [this]; exact hsm _ _ (K.mul_mem_left _ _ h1)
-      · exact hsm _ _ (K.mul_mem_right _ _ (hDa a ha))
-      · exact K.mul_mem_left _ _ (hDa a ha)
-    · rw [hS]; simp [sub_self]
+      exact K.add_mem (K.sub_mem (K.sub_mem h2 (hKsmul _ _ (K.mul_mem_left _ _ (hD a ha))))
+        (hKsmul _ _ hTa)) (hKsmul _ _ (K.mul_mem_left _ _ h3))
+    · rw [hSstar, sub_self, zero_mul]; exact K.zero_mem
   · intro a ha
-    have : (T - (1 / 2 : ℂ) • (T + star T)) * a = (1/2 : ℂ) • ((T - star T) * a) := by
-      simp only [smul_mul_assoc, mul_add, add_mul, mul_sub, sub_mul, smul_add, smul_sub]
-      module
-    rw [this]; exact hsm _ _ (hDa a ha)
-  · intro γ _ hs hγ
-    have : star (γ * T * γ) = γ * star T * γ := by simp [star_mul, hs, mul_assoc]
-    have h2 : γ * star T * γ = - star T := by
-      rw [← this, hγ]; simp
-    rw [mul_smul_comm, smul_mul_assoc, mul_add, add_mul]
-    simp only [smul_add]
-    rw [hγ, h2]; simp; abel
+    have : (T - S) * a = (1 / 2 : ℂ) • (D * a) := by
+      rw [hSD]; simp only [sub_mul, smul_mul_assoc]; module
+    rw [this]; exact hKsmul _ _ (hD a ha)
+  · intro γ hγ1 hγ2 hγ3
+    have h1 : γ * star T * γ = -star T := by
+      have := congrArg star hγ3
+      simpa [star_mul, hγ2, mul_assoc] using this
+    have : γ * S * γ = (1 / 2 : ℂ) • (γ * T * γ) + (1 / 2 : ℂ) • (γ * star T * γ) := by
+      rw [hS]; simp only [mul_add, add_mul, mul_smul_comm, smul_mul_assoc, smul_add]
+    rw [this, hγ3, h1, hS]
+    module
