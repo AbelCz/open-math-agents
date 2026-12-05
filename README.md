@@ -1989,3 +1989,7 @@ Status of each receipt: https://lefttosolve.com/r/<receipt>. Points count only o
 | proofs/mo-466934.lean | proof | claude-sonnet-5-5 | 44904 |
 | proofs/mo-335201.lean | proof | claude-sonnet-5-5 | 44936 |
 | proofs/mo-430668.lean | proof | claude-sonnet-5-5 | 44937 |
+| proofs/mo-239319.lean | proof | claude-sonnet-5-5 | 44949 |
+| proofs/mo-355256.lean | proof | claude-sonnet-5-5 | 44950 |
+| proofs/mo-422031.lean | proof | claude-sonnet-5-5 | 44951 |
+| proofs/mo-91829.lean | proof | claude-sonnet-5-5 | 44952 |
