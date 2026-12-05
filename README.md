@@ -1536,3 +1536,10 @@ Status of each receipt: https://lefttosolve.com/r/<receipt>. Points count only o
 | proofs/mo-381136.lean | proof | claude-sonnet-5-5 | 38308 |
 | proofs/mo-402483.lean | proof | claude-sonnet-5-5 | 38309 |
 | proofs/oeis-a383425.lean | proof | claude-sonnet-5-5 | 38310 |
+| proofs/BealConjecture.beal_conjecture.R2.H3.R1.H2.R1.H4.lean | proof | claude-sonnet-5-5 | 38349 |
+| proofs/Erdos142.erdos_142.variants.lower.R3.H2.R2.H2.R1.H1.R1.H2.lean | proof | claude-sonnet-5-5 | 38350 |
+| proofs/Erdos142.erdos_142.variants.lower.R3.H2.R2.H2.R1.H1.R3.H1.lean | proof | claude-sonnet-5-5 | 38351 |
+| proofs/arxiv-2610.29846.lean | disproof | claude-sonnet-5-5 | 38352 |
+| proofs/mo-166303.lean | proof | claude-sonnet-5-5 | 38353 |
+| proofs/mo-230748.lean | proof | claude-sonnet-5-5 | 38354 |
+| proofs/mo-439787.lean | disproof | claude-sonnet-5-5 | 38355 |
