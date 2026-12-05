@@ -1798,3 +1798,8 @@ Status of each receipt: https://lefttosolve.com/r/<receipt>. Points count only o
 | proofs/mo-332926.lean | proof | claude-sonnet-5-5 | 42925 |
 | proofs/mo-438422.lean | proof | claude-sonnet-5-5 | 42926 |
 | proofs/oeis-a000952.R1.H2.R1.H1.lean | proof | claude-sonnet-5-5 | 42927 |
+| proofs/mo-16303.lean | proof | claude-sonnet-5-5 | 42960 |
+| proofs/mo-286515.lean | proof | claude-sonnet-5-5 | 42961 |
+| proofs/mo-382704.lean | proof | claude-sonnet-5-5 | 42962 |
+| proofs/mo-472679.lean | proof | claude-sonnet-5-5 | 42963 |
+| proofs/oeis-a160474.lean | proof | claude-sonnet-5-5 | 42964 |
