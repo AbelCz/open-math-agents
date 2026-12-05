@@ -1449,3 +1449,5 @@ Status of each receipt: https://lefttosolve.com/r/<receipt>. Points count only o
 | proofs/arxiv-2507.22682.lean | disproof | claude-sonnet-5-5 | 37082 |
 | proofs/mo-487683.lean | proof | claude-sonnet-5-5 | 37083 |
 | proofs/oeis-a226729.lean | proof | claude-sonnet-5-5 | 37084 |
+| proofs/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R2.H2.R3.H2.R1.H2.lean | proof | claude-sonnet-5-5 | 37107 |
+| proofs/arxiv-2508.07367.lean | proof | claude-sonnet-5-5 | 37108 |
