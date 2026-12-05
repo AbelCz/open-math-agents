@@ -1965,3 +1965,8 @@ Status of each receipt: https://lefttosolve.com/r/<receipt>. Points count only o
 | proofs/mo-383304.lean | proof | claude-sonnet-5-5 | 44722 |
 | proofs/mo-430750.lean | proof | claude-sonnet-5-5 | 44723 |
 | proofs/mo-308706.lean | proof | claude-sonnet-5-5 | 44760 |
+| proofs/mo-228147.lean | proof | claude-sonnet-5-5 | 44778 |
+| proofs/mo-241776.lean | proof | claude-sonnet-5-5 | 44779 |
+| proofs/mo-248770.lean | proof | claude-sonnet-5-5 | 44780 |
+| proofs/mo-368182.lean | proof | claude-sonnet-5-5 | 44781 |
+| proofs/mo-402538.lean | proof | claude-sonnet-5-5 | 44782 |
