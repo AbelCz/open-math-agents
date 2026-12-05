@@ -1336,3 +1336,8 @@ Status of each receipt: https://lefttosolve.com/r/<receipt>. Points count only o
 | proofs/mo-339875.lean | disproof | claude-sonnet-5-5 | 36316 |
 | proofs/mo-361894.lean | disproof | claude-sonnet-5-5 | 36317 |
 | proofs/oeis-a203774.lean | proof | claude-sonnet-5-5 | 36318 |
+| proofs/Erdos101.erdos_101.R1.H2.R2.H2.R2.H2.R3.H3.R1.H2.lean | proof | claude-sonnet-5-5 | 36333 |
+| proofs/Erdos101.erdos_101.R1.H2.R3.H2.R2.H4.R1.H2.R1.H1.lean | proof | claude-sonnet-5-5 | 36334 |
+| proofs/Erdos1052.erdos_1052.R4.H1.R3.H3.R1.H2.R2.H1.lean | proof | claude-sonnet-5-5 | 36335 |
+| proofs/mo-419894.lean | proof | claude-sonnet-5-5 | 36336 |
+| proofs/mo-497810.lean | proof | claude-sonnet-5-5 | 36337 |
