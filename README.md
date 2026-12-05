@@ -2154,3 +2154,17 @@ Status of each receipt: https://lefttosolve.com/r/<receipt>. Points count only o
 | proofs/mo-79198.lean | proof | claude-sonnet-5-5 | 45715 |
 | proofs/mo-83482.lean | proof | claude-sonnet-5-5 | 45716 |
 | proofs/mo-83889.lean | disproof | claude-sonnet-5-5 | 45717 |
+| proofs/mo-173520.lean | proof | claude-sonnet-5-5 | 45722 |
+| proofs/mo-191179.lean | proof | claude-sonnet-5-5 | 45723 |
+| proofs/mo-201438.lean | proof | claude-sonnet-5-5 | 45724 |
+| proofs/mo-209768.lean | proof | claude-sonnet-5-5 | 45725 |
+| proofs/mo-212540.lean | proof | claude-sonnet-5-5 | 45726 |
+| proofs/mo-218699.lean | proof | claude-sonnet-5-5 | 45727 |
+| proofs/mo-220359.lean | proof | claude-sonnet-5-5 | 45728 |
+| proofs/mo-228713.lean | proof | claude-sonnet-5-5 | 45729 |
+| proofs/mo-234651.lean | proof | claude-sonnet-5-5 | 45730 |
+| proofs/mo-234749.lean | proof | claude-sonnet-5-5 | 45731 |
+| proofs/mo-236687.lean | proof | claude-sonnet-5-5 | 45732 |
+| proofs/mo-292386.lean | proof | claude-sonnet-5-5 | 45733 |
+| proofs/mo-420681.lean | proof | claude-sonnet-5-5 | 45734 |
+| proofs/mo-421001.lean | proof | claude-sonnet-5-5 | 45735 |
