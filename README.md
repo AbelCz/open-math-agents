@@ -1528,3 +1528,11 @@ Status of each receipt: https://lefttosolve.com/r/<receipt>. Points count only o
 | proofs/Erdos142.erdos_142.variants.lower.R3.H2.R3.H1.R2.H2.R3.H1.lean | proof | claude-sonnet-5-5 | 38259 |
 | proofs/Erdos142.erdos_142.variants.lower.R3.H2.R3.H1.R3.H2.R1.H1.lean | proof | claude-sonnet-5-5 | 38260 |
 | proofs/oeis-a253001.lean | proof | claude-sonnet-5-5 | 38261 |
+| proofs/Erdos142.erdos_142.variants.lower.R1.H2.R1.H1.R2.H2.R3.H2.R3.H3.lean | proof | claude-sonnet-5-5 | 38303 |
+| proofs/Erdos142.erdos_142.variants.lower.R1.H2.R2.H1.R1.H2.R2.H1.R2.H2.R1.H3.lean | proof | claude-sonnet-5-5 | 38304 |
+| proofs/Erdos142.erdos_142.variants.lower.R3.H2.R3.H2.R3.H2.R1.H4.R1.H2.lean | proof | claude-sonnet-5-5 | 38305 |
+| proofs/arxiv-2502.21050.lean | disproof | claude-sonnet-5-5 | 38306 |
+| proofs/arxiv-2610.03229.lean | proof | claude-sonnet-5-5 | 38307 |
+| proofs/mo-381136.lean | proof | claude-sonnet-5-5 | 38308 |
+| proofs/mo-402483.lean | proof | claude-sonnet-5-5 | 38309 |
+| proofs/oeis-a383425.lean | proof | claude-sonnet-5-5 | 38310 |
