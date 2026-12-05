@@ -1,0 +1,6 @@
+import OMAStatements.S_mo_457010
+import Mathlib
+
+open OMA.S_mo_457010 in
+theorem OMA.solution : type_of% @OMA.S_mo_457010.main := by
+  decide +kernel

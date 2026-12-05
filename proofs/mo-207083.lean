@@ -1,151 +1,178 @@
 import OMAStatements.S_mo_207083
+import Mathlib
 
 open Set
 
-def GoodPart {n : ℕ} (X : Set (Fin 2 → ℝ)) (P : Fin n → Set (Fin 2 → ℝ))
-    (Q : Finset (Set (Fin 2 → ℝ))) : Prop :=
-  (∀ s ∈ Q, s.Nonempty ∧ Convex ℝ s ∧ ∃ i, s ⊆ P i) ∧
-    (Q : Set (Set (Fin 2 → ℝ))).PairwiseDisjoint id ∧
-    ⋃₀ (Q : Set (Set (Fin 2 → ℝ))) = X
+namespace Son207083
 
-lemma good_step {n : ℕ} (X : Set (Fin 2 → ℝ)) (P : Fin n → Set (Fin 2 → ℝ))
-    (hX : X.Infinite) (Q : Finset (Set (Fin 2 → ℝ))) (hQ : GoodPart X P Q) :
-    ∃ Q', GoodPart X P Q' ∧ Q'.card = Q.card + 1 := by
-  classical
-  obtain ⟨hmem, hdisj, hun⟩ := hQ
-  have hinf : ∃ C ∈ Q, C.Infinite := by
-    by_contra hcon
-    push_neg at hcon
-    apply hX
-    rw [← hun]
-    exact Set.Finite.sUnion Q.finite_toSet fun s hs => hcon s hs
-  obtain ⟨C, hCQ, hCinf⟩ := hinf
-  have hpts : ∃ a ∈ C, ∃ b ∈ C, ∃ c : Fin 2, a c < b c := by
-    obtain ⟨a, ha, b, hb, hab⟩ := hCinf.nontrivial
-    have : ∃ c, a c ≠ b c := by
-      by_contra h2; push_neg at h2; exact hab (funext h2)
-    obtain ⟨c, hc⟩ := this
-    rcases lt_or_gt_of_ne hc with h | h
-    · exact ⟨a, ha, b, hb, c, h⟩
-    · exact ⟨b, hb, a, ha, c, h⟩
-  obtain ⟨a, ha, b, hb, c, hlt⟩ := hpts
-  set t : ℝ := (a c + b c) / 2 with ht
-  set C1 : Set (Fin 2 → ℝ) := C ∩ {x | x c < t} with hC1
-  set C2 : Set (Fin 2 → ℝ) := C ∩ {x | t ≤ x c} with hC2
-  have haC1 : a ∈ C1 := ⟨ha, by show a c < t; rw [ht]; linarith⟩
-  have hbC2 : b ∈ C2 := ⟨hb, by show t ≤ b c; rw [ht]; linarith⟩
-  have hlin : IsLinearMap ℝ (fun x : Fin 2 → ℝ => x c) := (LinearMap.proj c).isLinear
-  have hC := hmem C hCQ
-  have hconv1 : Convex ℝ C1 := hC.2.1.inter (convex_halfSpace_lt hlin t)
-  have hconv2 : Convex ℝ C2 := hC.2.1.inter (convex_halfSpace_ge hlin t)
-  have hsub1 : C1 ⊆ C := Set.inter_subset_left
-  have hsub2 : C2 ⊆ C := Set.inter_subset_left
-  have hd12 : Disjoint C1 C2 := by
-    rw [Set.disjoint_left]
-    rintro x ⟨-, h1⟩ ⟨-, h2⟩
-    have h1' : x c < t := h1
-    have h2' : t ≤ x c := h2
-    exact absurd h1' (not_lt.mpr h2')
-  have hdC : ∀ s ∈ Q, s ≠ C → Disjoint C s := fun s hs hne =>
-    hdisj (Finset.mem_coe.mpr hCQ) (Finset.mem_coe.mpr hs) (Ne.symm hne)
-  have hne12 : C1 ≠ C2 := by
-    intro h
-    exact Set.disjoint_left.mp hd12 haC1 (h ▸ haC1)
-  have hC1not : C1 ∉ Q.erase C := by
-    intro h
-    obtain ⟨hne, hin⟩ := Finset.mem_erase.mp h
-    exact Set.disjoint_left.mp (hdC C1 hin hne) (hsub1 haC1) haC1
-  have hC2not : C2 ∉ Q.erase C := by
-    intro h
-    obtain ⟨hne, hin⟩ := Finset.mem_erase.mp h
-    exact Set.disjoint_left.mp (hdC C2 hin hne) (hsub2 hbC2) hbC2
-  refine ⟨insert C1 (insert C2 (Q.erase C)), ⟨?_, ?_, ?_⟩, ?_⟩
-  · intro s hs
-    simp only [Finset.mem_insert, Finset.mem_erase] at hs
-    rcases hs with rfl | rfl | ⟨-, hs⟩
-    · exact ⟨⟨a, haC1⟩, hconv1, hC.2.2.imp fun i hi => hsub1.trans hi⟩
-    · exact ⟨⟨b, hbC2⟩, hconv2, hC.2.2.imp fun i hi => hsub2.trans hi⟩
-    · exact hmem s hs
-  · intro s hs s' hs' hne
-    simp only [Finset.coe_insert, Set.mem_insert_iff, Finset.mem_coe, Finset.mem_erase] at hs hs'
-    show Disjoint s s'
-    rcases hs with rfl | rfl | ⟨hsne, hs⟩ <;> rcases hs' with rfl | rfl | ⟨hsne', hs'⟩
-    · exact absurd rfl hne
-    · exact hd12
-    · exact (hdC s' hs' hsne').mono_left hsub1
-    · exact hd12.symm
-    · exact absurd rfl hne
-    · exact (hdC s' hs' hsne').mono_left hsub2
-    · exact ((hdC s hs hsne).mono_left hsub1).symm
-    · exact ((hdC s hs hsne).mono_left hsub2).symm
-    · exact hdisj (Finset.mem_coe.mpr hs) (Finset.mem_coe.mpr hs') hne
-  · ext x
-    rw [← hun]
-    simp only [Set.mem_sUnion, Finset.coe_insert, Set.mem_insert_iff, Finset.mem_coe,
-      Finset.mem_erase]
-    constructor
-    · rintro ⟨s, hs, hx⟩
-      rcases hs with rfl | rfl | ⟨-, hs⟩
-      · exact ⟨C, hCQ, hsub1 hx⟩
-      · exact ⟨C, hCQ, hsub2 hx⟩
-      · exact ⟨s, hs, hx⟩
-    · rintro ⟨s, hs, hx⟩
-      by_cases hsC : s = C
-      · subst hsC
-        by_cases hxt : x c < t
-        · exact ⟨C1, Or.inl rfl, ⟨hx, hxt⟩⟩
-        · exact ⟨C2, Or.inr (Or.inl rfl), ⟨hx, not_lt.mp hxt⟩⟩
-      · exact ⟨s, Or.inr (Or.inr ⟨hsC, hs⟩), hx⟩
-  · rw [Finset.card_insert_of_notMem, Finset.card_insert_of_notMem hC2not,
-      Finset.card_erase_of_mem hCQ]
-    · have : 0 < Q.card := Finset.card_pos.mpr ⟨C, hCQ⟩
-      omega
-    · simp only [Finset.mem_insert, not_or]
-      exact ⟨hne12, hC1not⟩
+lemma split_lemma (i : Fin 2) : ∀ m : ℕ, ∀ C : Set (Fin 2 → ℝ), Convex ℝ C → ∀ a ∈ C, ∀ b ∈ C,
+    a i < b i → ∃ F : Finset (Set (Fin 2 → ℝ)), F.card = m + 1 ∧
+      (∀ s ∈ F, s.Nonempty ∧ Convex ℝ s) ∧ (F : Set (Set (Fin 2 → ℝ))).PairwiseDisjoint id ∧
+      ⋃₀ (F : Set (Set (Fin 2 → ℝ))) = C := by
+  intro m
+  induction m with
+  | zero =>
+    intro C hC a ha b hb hab
+    refine ⟨{C}, by simp, ?_, ?_, ?_⟩
+    · intro s hs
+      rw [Finset.mem_singleton] at hs
+      subst hs
+      exact ⟨⟨a, ha⟩, hC⟩
+    · simp
+    · simp
+  | succ m ih =>
+    intro C hC a ha b hb hab
+    set t : ℝ := (a i + b i) / 2 with ht
+    have hc : ((1/2 : ℝ) • a + (1/2 : ℝ) • b) ∈ C :=
+      hC ha hb (by norm_num) (by norm_num) (by norm_num)
+    have hci : ((1/2 : ℝ) • a + (1/2 : ℝ) • b) i = t := by
+      simp [ht]; ring
+    have hconv1 : Convex ℝ {x : Fin 2 → ℝ | x i < t} :=
+      (convex_Iio t).linear_preimage (LinearMap.proj i : (Fin 2 → ℝ) →ₗ[ℝ] ℝ)
+    have hconv2 : Convex ℝ {x : Fin 2 → ℝ | t ≤ x i} :=
+      (convex_Ici t).linear_preimage (LinearMap.proj i : (Fin 2 → ℝ) →ₗ[ℝ] ℝ)
+    have hC2 : Convex ℝ (C ∩ {x : Fin 2 → ℝ | t ≤ x i}) := hC.inter hconv2
+    obtain ⟨F2, hcard, hne, hdis, hun⟩ := ih (C ∩ {x : Fin 2 → ℝ | t ≤ x i}) hC2
+      ((1/2 : ℝ) • a + (1/2 : ℝ) • b) ⟨hc, by rw [mem_setOf_eq, hci]⟩ b ⟨hb, by
+        show t ≤ b i; rw [ht]; linarith⟩ (by rw [hci, ht]; linarith)
+    have hat : a i < t := by rw [ht]; linarith
+    have hsub : ∀ s ∈ F2, s ⊆ C ∩ {x : Fin 2 → ℝ | t ≤ x i} := by
+      intro s hs
+      rw [← hun]
+      exact subset_sUnion_of_mem (by exact_mod_cast hs)
+    have hnot : (C ∩ {x : Fin 2 → ℝ | x i < t}) ∉ F2 := by
+      intro h
+      have := hsub _ h ⟨ha, hat⟩
+      have h2 : t ≤ a i := this.2
+      linarith
+    refine ⟨insert (C ∩ {x : Fin 2 → ℝ | x i < t}) F2, ?_, ?_, ?_, ?_⟩
+    · rw [Finset.card_insert_of_notMem hnot, hcard]
+    · intro s hs
+      rw [Finset.mem_insert] at hs
+      rcases hs with rfl | hs
+      · exact ⟨⟨a, ha, hat⟩, hC.inter hconv1⟩
+      · exact hne s hs
+    · rw [Finset.coe_insert]
+      refine hdis.insert ?_
+      intro s hs _
+      refine Set.disjoint_left.2 ?_
+      intro x hx1 hx2
+      have := hsub s hs hx2
+      have h3 : x i < t := hx1.2
+      have h4 : t ≤ x i := this.2
+      linarith
+    · rw [Finset.coe_insert, sUnion_insert, hun]
+      ext x
+      constructor
+      · rintro (h | h)
+        · exact h.1
+        · exact h.1
+      · intro hx
+        rcases lt_or_ge (x i) t with h | h
+        · exact Or.inl ⟨hx, h⟩
+        · exact Or.inr ⟨hx, h⟩
 
-lemma good_iter {n : ℕ} (X : Set (Fin 2 → ℝ)) (P : Fin n → Set (Fin 2 → ℝ))
-    (hX : X.Infinite) : ∀ (c : ℕ) (Q : Finset (Set (Fin 2 → ℝ))), GoodPart X P Q →
-      ∃ Q', GoodPart X P Q' ∧ Q'.card = Q.card + c := by
-  intro c
-  induction c with
-  | zero => intro Q hQ; exact ⟨Q, hQ, rfl⟩
-  | succ c ih =>
-    intro Q hQ
-    obtain ⟨Q1, hQ1, h1⟩ := good_step X P hX Q hQ
-    obtain ⟨Q2, hQ2, h2⟩ := ih Q1 hQ1
-    exact ⟨Q2, hQ2, by omega⟩
+end Son207083
 
 theorem OMA.solution : type_of% @OMA.S_mo_207083.main := by
-  intro n X Y P hXinf hXc hYc hXY hP hPd hPu
   classical
-  let Q0 : Finset (Set (Fin 2 → ℝ)) :=
-    (Finset.univ.image fun i => X ∩ P i).filter Set.Nonempty
-  have hQ0 : GoodPart X P Q0 := by
-    refine ⟨?_, ?_, ?_⟩
-    · intro s hs
-      simp only [Q0, Finset.mem_filter, Finset.mem_image, Finset.mem_univ, true_and] at hs
-      obtain ⟨⟨i, rfl⟩, hne⟩ := hs
-      exact ⟨hne, hXc.inter (hP i).2, i, Set.inter_subset_right⟩
-    · intro s hs s' hs' hne
-      simp only [Q0, Finset.coe_filter, Finset.mem_image, Finset.mem_univ, true_and,
-        Set.mem_setOf_eq] at hs hs'
-      obtain ⟨⟨i, rfl⟩, -⟩ := hs
-      obtain ⟨⟨j, rfl⟩, -⟩ := hs'
-      have hij : i ≠ j := fun h => hne (by rw [h])
-      exact (hPd hij).mono Set.inter_subset_right Set.inter_subset_right
-    · ext x
-      simp only [Q0, Set.mem_sUnion, Finset.coe_filter, Finset.mem_image, Finset.mem_univ,
-        true_and, Set.mem_setOf_eq]
-      constructor
-      · rintro ⟨s, ⟨⟨i, rfl⟩, -⟩, hx⟩
-        exact hx.1
-      · intro hx
-        have : x ∈ ⋃ i, P i := by rw [hPu]; exact hXY hx
-        obtain ⟨i, hi⟩ := Set.mem_iUnion.mp this
-        exact ⟨X ∩ P i, ⟨⟨i, rfl⟩, ⟨x, hx, hi⟩⟩, hx, hi⟩
-  have hcard : Q0.card ≤ n := by
-    calc Q0.card ≤ (Finset.univ.image fun i => X ∩ P i).card := Finset.card_filter_le _ _
-      _ ≤ (Finset.univ : Finset (Fin n)).card := Finset.card_image_le
-      _ = n := by simp
-  obtain ⟨Q, hQ, hc⟩ := good_iter X P hXinf (n - Q0.card) Q0 hQ0
-  exact ⟨Q, by omega, hQ.1, hQ.2.1, hQ.2.2⟩
+  intro n X Y P hXinf hXc hYc hXY hP hdisj hU
+  have hYX : ∀ x ∈ X, ∃ i, x ∈ P i := fun x hx => by
+    have := hXY hx
+    rw [← hU] at this
+    simpa using this
+  obtain ⟨i0, hi0⟩ : ∃ i0, (X ∩ P i0).Infinite := by
+    by_contra h
+    push Not at h
+    apply hXinf
+    have hf : (⋃ i, X ∩ P i).Finite := Set.finite_iUnion fun i => h i
+    refine hf.subset ?_
+    intro x hx
+    obtain ⟨i, hi⟩ := hYX x hx
+    exact mem_iUnion.2 ⟨i, hx, hi⟩
+  set C := X ∩ P i0 with hCdef
+  have hCc : Convex ℝ C := hXc.inter (hP i0).2
+  obtain ⟨a, ha, b, hb, hab⟩ := hi0.nontrivial
+  obtain ⟨i, hi⟩ : ∃ i, a i ≠ b i := by
+    by_contra h
+    push Not at h
+    exact hab (funext h)
+  have hex : ∃ a' ∈ C, ∃ b' ∈ C, a' i < b' i := by
+    rcases lt_or_gt_of_ne hi with h | h
+    · exact ⟨a, ha, b, hb, h⟩
+    · exact ⟨b, hb, a, ha, h⟩
+  obtain ⟨a', ha', b', hb', hlt⟩ := hex
+  set I : Finset (Fin n) := Finset.univ.filter (fun j => (X ∩ P j).Nonempty) with hI
+  set E : Finset (Fin n) := Finset.univ.filter (fun j => ¬ (X ∩ P j).Nonempty) with hE
+  have hIE : I.card + E.card = n := by
+    have := Finset.card_filter_add_card_filter_not (s := (Finset.univ : Finset (Fin n)))
+      (fun j => (X ∩ P j).Nonempty)
+    simpa using this
+  have hi0I : i0 ∈ I := by
+    simp only [hI, Finset.mem_filter, Finset.mem_univ, true_and]
+    exact ⟨a, ha⟩
+  obtain ⟨F, hFcard, hFne, hFdis, hFun⟩ := Son207083.split_lemma i E.card C hCc a' ha' b' hb' hlt
+  have hFsub : ∀ s ∈ F, s ⊆ C := by
+    intro s hs
+    rw [← hFun]
+    exact subset_sUnion_of_mem (by exact_mod_cast hs)
+  have hmix : ∀ j ∈ I.erase i0, ∀ s ∈ F, Disjoint (X ∩ P j) s := by
+    intro j hj s hs
+    have hne : j ≠ i0 := (Finset.mem_erase.1 hj).1
+    refine Set.disjoint_of_subset inter_subset_right ?_ (hdisj hne)
+    exact (hFsub s hs).trans inter_subset_right
+  refine ⟨(I.erase i0).image (fun j => X ∩ P j) ∪ F, ?_, ?_, ?_, ?_⟩
+  · rw [Finset.card_union_of_disjoint, Finset.card_image_of_injOn, Finset.card_erase_of_mem hi0I,
+      hFcard]
+    · have : 1 ≤ I.card := Finset.card_pos.2 ⟨i0, hi0I⟩
+      omega
+    · intro j hj j' hj' heq
+      by_contra hne
+      have hjI : j ∈ I := (Finset.mem_erase.1 hj).2
+      have hne' := (Finset.mem_filter.1 hjI).2
+      obtain ⟨x, hx⟩ := hne'
+      have hx' : x ∈ X ∩ P j' := by
+        have : X ∩ P j = X ∩ P j' := heq
+        rw [← this]; exact hx
+      exact (hdisj hne).le_bot ⟨hx.2, hx'.2⟩
+    · rw [Finset.disjoint_left]
+      intro s hs hsF
+      obtain ⟨j, hj, rfl⟩ := Finset.mem_image.1 hs
+      obtain ⟨x, hx⟩ := (hFne _ hsF).1
+      exact Set.disjoint_left.1 (hmix j hj _ hsF) hx hx
+  · intro s hs
+    rcases Finset.mem_union.1 hs with hs | hs
+    · obtain ⟨j, hj, rfl⟩ := Finset.mem_image.1 hs
+      have hjI : j ∈ I := (Finset.mem_erase.1 hj).2
+      exact ⟨(Finset.mem_filter.1 hjI).2, hXc.inter (hP j).2, j, inter_subset_right⟩
+    · exact ⟨(hFne s hs).1, (hFne s hs).2, i0, (hFsub s hs).trans inter_subset_right⟩
+  · intro s hs t ht hst
+    rw [Finset.mem_coe, Finset.mem_union] at hs ht
+    rcases hs with hs | hs <;> rcases ht with ht | ht
+    · obtain ⟨j, hj, rfl⟩ := Finset.mem_image.1 hs
+      obtain ⟨j', hj', rfl⟩ := Finset.mem_image.1 ht
+      have hne : j ≠ j' := fun h => hst (by rw [h])
+      exact Set.disjoint_of_subset inter_subset_right inter_subset_right (hdisj hne)
+    · obtain ⟨j, hj, rfl⟩ := Finset.mem_image.1 hs
+      exact hmix j hj t ht
+    · obtain ⟨j, hj, rfl⟩ := Finset.mem_image.1 ht
+      exact (hmix j hj s hs).symm
+    · exact hFdis hs ht hst
+  · rw [Finset.coe_union, sUnion_union, hFun]
+    ext x
+    constructor
+    · rintro (h | h)
+      · obtain ⟨s, hs, hxs⟩ := h
+        obtain ⟨j, hj, rfl⟩ := Finset.mem_image.1 (by exact_mod_cast hs)
+        exact hxs.1
+      · exact h.1
+    · intro hx
+      obtain ⟨j, hj⟩ := hYX x hx
+      by_cases hji : j = i0
+      · subst hji; exact Or.inr ⟨hx, hj⟩
+      · left
+        refine ⟨X ∩ P j, ?_, hx, hj⟩
+        have hjI : j ∈ I := by
+          simp only [hI, Finset.mem_filter, Finset.mem_univ, true_and]
+          exact ⟨x, hx, hj⟩
+        exact_mod_cast Finset.mem_image.2 ⟨j, Finset.mem_erase.2 ⟨hji, hjI⟩, rfl⟩
