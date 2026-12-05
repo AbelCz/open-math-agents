@@ -1,26 +1,26 @@
 import OMAStatements.S_mo_210237
 import Mathlib
 
-open OMA.S_mo_210237
-
 theorem OMA.solution : type_of% @OMA.S_mo_210237.main := by
-  constructor
-  · intro α z step
-    have h1 : ∀ n : ℕ, ((stepPair step)^[n] (0, z)).1 = n := by
-      intro n
-      induction n with
-      | zero => rfl
-      | succ n ih => rw [Function.iterate_succ_apply']; simp [stepPair, ih]
-    have h3 : ∀ n : ℕ, ((stepPair step)^[n + 1] (0, z)).2 =
-        step n (((stepPair step)^[n] (0, z)).2) := by
-      intro n
-      rw [Function.iterate_succ_apply']; simp [stepPair, h1]
-    refine ⟨rfl, h1, h3, ?_⟩
-    intro n
+  have h1 : ∀ (α : Type _) (z : α) (step : ℕ → α → α) (n : ℕ),
+      ((OMA.S_mo_210237.stepPair step)^[n] (0, z)).1 = n := by
+    intro α z step n
     induction n with
     | zero => rfl
-    | succ n ih => rw [h3, ih]
-  · intro α z step n
-    induction n with
+    | succ n ih =>
+      rw [Function.iterate_succ_apply']
+      simp [OMA.S_mo_210237.stepPair, ih]
+  refine ⟨fun α z step => ⟨rfl, h1 α z step, fun n => ?_, fun n => ?_⟩, fun α z step n => ?_⟩
+  · rw [Function.iterate_succ_apply']
+    simp [OMA.S_mo_210237.stepPair, h1 α z step n]
+  · induction n with
     | zero => rfl
-    | succ n ih => rw [Function.iterate_succ_apply', ← ih]
+    | succ n ih =>
+      rw [Function.iterate_succ_apply']
+      simp [OMA.S_mo_210237.stepPair, h1 α z step n, ih]
+  · induction n with
+    | zero => rfl
+    | succ n ih =>
+      rw [Function.iterate_succ_apply']
+      show step (Nat.rec z (fun _ => step) n) = _
+      rw [ih]
