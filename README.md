@@ -1650,3 +1650,12 @@ Status of each receipt: https://lefttosolve.com/r/<receipt>. Points count only o
 | proofs/Erdos101.erdos_101.R1.H2.R2.H2.R2.H2.R1.H3.R3.H2.R3.H3.lean | proof | claude-sonnet-5-5 | 42284 |
 | proofs/Erdos101.erdos_101.R3.H2.R1.H2.R1.H2.R3.H3.R3.H3.lean | proof | claude-sonnet-5-5 | 42285 |
 | proofs/mo-468552.lean | proof | claude-sonnet-5-5 | 42286 |
+| proofs/Erdos101.erdos_101.R2.H1.R6.H2.R3.H2.lean | proof | claude-sonnet-5-5 | 42312 |
+| proofs/Erdos101.erdos_101.R3.H2.R1.H2.R1.H2.R2.H3.R3.H3.lean | proof | claude-sonnet-5-5 | 42313 |
+| proofs/Erdos101.erdos_101.R3.H2.R3.H2.R1.H1.lean | proof | claude-sonnet-5-5 | 42314 |
+| proofs/Erdos101.erdos_101.R6.H2.R4.H2.R2.H1.lean | proof | claude-sonnet-5-5 | 42315 |
+| proofs/Erdos142.erdos_142.variants.lower.R1.H2.R22.H1.R1.H2.lean | proof | claude-sonnet-5-5 | 42316 |
+| proofs/HardyLittlewood.first_hardy_littlewood_conjecture.R2.H2.R2.H2.R1.H1.R1.H2.R1.H2.R1.H1.R1.H2.lean | proof | claude-sonnet-5-5 | 42317 |
+| proofs/mo-299288.lean | disproof | claude-sonnet-5-5 | 42318 |
+| proofs/oeis-a308158.lean | proof | claude-sonnet-5-5 | 42319 |
+| proofs/oeis-a361886.lean | proof | claude-sonnet-5-5 | 42320 |
