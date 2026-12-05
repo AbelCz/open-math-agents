@@ -1952,3 +1952,6 @@ Status of each receipt: https://lefttosolve.com/r/<receipt>. Points count only o
 | proofs/mo-428212.lean | proof | claude-sonnet-5-5 | 44576 |
 | proofs/mo-83084.lean | proof | claude-sonnet-5-5 | 44577 |
 | proofs/mo-240379.lean | proof | claude-sonnet-5-5 | 44603 |
+| proofs/mo-194634.lean | proof | claude-sonnet-5-5 | 44638 |
+| proofs/mo-329901.lean | proof | claude-sonnet-5-5 | 44639 |
+| proofs/mo-66796.lean | proof | claude-sonnet-5-5 | 44640 |
