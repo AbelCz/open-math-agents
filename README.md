@@ -1417,3 +1417,13 @@ Status of each receipt: https://lefttosolve.com/r/<receipt>. Points count only o
 | proofs/oeis-a282005.lean | proof | claude-sonnet-5-5 | 36790 |
 | proofs/oeis-a290835.lean | proof | claude-sonnet-5-5 | 36791 |
 | proofs/oeis-a372527.lean | proof | claude-sonnet-5-5 | 36792 |
+| proofs/Erdos101.erdos_101.R1.H2.R3.H2.R2.H2.lean | proof | claude-sonnet-5-5 | 36893 |
+| proofs/Erdos1052.erdos_1052.R2.H2.R1.H2.R3.H1.R2.H1.lean | proof | claude-sonnet-5-5 | 36894 |
+| proofs/Erdos1052.erdos_1052.R2.H2.R3.H1.R1.H2.R1.H1.R2.H1.R2.H1.lean | proof | claude-sonnet-5-5 | 36895 |
+| proofs/Erdos1052.erdos_1052.R2.H2.R3.H2.R2.H1.R3.H2.R2.H1.R2.H1.lean | proof | claude-sonnet-5-5 | 36896 |
+| proofs/Erdos142.erdos_142.variants.lower.R3.H2.R1.H2.R2.H1.R1.H3.lean | proof | claude-sonnet-5-5 | 36897 |
+| proofs/Erdos142.erdos_142.variants.lower.R3.H2.R2.H2.R3.H2.R1.H4.R1.H3.lean | proof | claude-sonnet-5-5 | 36898 |
+| proofs/Erdos875.erdos_875.variants.deshouillers_freiman.R1.H2.R1.H2.lean | proof | claude-sonnet-5-5 | 36899 |
+| proofs/mo-90464.lean | proof | claude-sonnet-5-5 | 36900 |
+| proofs/oeis-a273405.lean | proof | claude-sonnet-5-5 | 36901 |
+| proofs/oeis-a283649.lean | proof | claude-sonnet-5-5 | 36902 |
